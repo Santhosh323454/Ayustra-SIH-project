@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="profile-section">
+                <div class="profile-img">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <span class="profile-label" id="doctor-name">Dr. Ayurveda Specialist</span>
+            </div>
+            <div class="sidebar-menu">
+                <a href="#" id="patient-progress-link" class="active">
+                    <i class="fas fa-chart-line"></i> Patient Progress
+                </a>
+                <a href="#" id="appointments-link">
+                    <i class="fas fa-calendar-check"></i> Appointments
+                </a>
+                <a href="#" id="add-patient-link">
+                    <i class="fas fa-user-plus"></i> Add Patients
+                </a>
+                <a href="#" id="feedback-link">
+                    <i class="fas fa-comment-medical"></i> Feedback
+                </a>
+                <a href="#" id="update-profile-link">
+                    <i class="fas fa-user-edit"></i> Update Profile
+                </a>
+                <a href="#" id="ai-link">
+                    <i class="fas fa-robot"></i> AI Assistant
+                </a>
+                <button id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+        <div class="main-content" id="main-content">
+            <div id="dashboard-welcome" class="section-container">
+                <h1 class="section-title">Welcome to Your Dashboard</h1>
+                <p>Manage your patients, track their progress, and utilize AI-powered insights for personalized Panchakarma therapies.</p>
+                <ul>
+                    <li>Monitor and search patient progress in real-time</li>
+                    <li>Add new patients with customized treatment plans</li>
+                    <li>Review valuable feedback from your patients</li>
+                    <li>Access AI tools for therapy recommendations</li>
+                    <li>Update your professional profile and preferences</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayurvedic Therapy - Admin Panel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admindashboard.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="profile">
+        <img id="adminImage" src="https://via.placeholder.com/150" alt="Admin">
+        <p id="adminName">Admin</p>
+      </div>
+      <nav>
+        <button onclick="showSection('growthSection')" class="active">
+          <i class="fas fa-chart-line"></i> Hospital Growth
+        </button>
+        <button onclick="showSection('doctorSection')">
+          <i class="fas fa-user-md"></i> Add Doctor
+        </button>
+        <button onclick="showSection('patientSection')">
+          <i class="fas fa-user-injured"></i> Patient Details
+        </button>
+        <button onclick="showSection('aiSection')">
+          <i class="fas fa-robot"></i> AI
+        </button>
+        <button onclick="showSection('feedbackSection')">
+          <i class="fas fa-comment-alt"></i> Feedback
+        </button>
+        <button onclick="showSection('profileSection')">
+          <i class="fas fa-cog"></i> Update Profile
+        </button>
+        <button onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Growth Section with Graphs -->
+      <section id="growthSection" class="container active">
+        <h2><i class="fas fa-chart-line"></i> Hospital Growth</h2>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <h3><i class="fas fa-procedures"></i> Patient Growth</h3>
+            <canvas id="patientChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3><i class="fas fa-money-bill-wave"></i> Revenue Growth</h3>
+            <canvas id="revenueChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3><i class="fas fa-user-md"></i> Doctor Growth</h3>
+            <canvas id="doctorChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Doctor Section -->
+      <section id="doctorSection" class="container">
+        <h2><i class="fas fa-user-md"></i> Add Doctor</h2>
+        <form id="doctorForm">
+          <div class="form-group">
+            <label for="doctorName">Name:</label>
+            <input type="text" id="doctorName" required>
+          </div>
+          <div class="form-group">
+            <label for="doctorSpec">Specialization:</label>
+            <input type="text" id="doctorSpec" required>
+          </div>
+          <div class="form-group">
+            <label for="doctorContact">Contact:</label>
+            <input type="text" id="doctorContact" required>
+          </div>
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-plus"></i> Add Doctor
+          </button>
+        </form>
+
+        <h3 style="margin-top: 30px;">Doctor List</h3>
+        <div class="table-container">
+          <table id="doctorTable">
+            <thead>
+              <tr>
+                <th>Doctor ID</th>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Contact</th>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Patient Section -->
+      <section id="patientSection" class="container">
+        <div class="patient-header">
+          <h2><i class="fas fa-user-injured"></i> Patient Progress</h2>
+          <input type="text" id="patientSearchBox" placeholder="Search by Patient Name or ID">
+        </div>
+        <div class="table-container">
+          <table id="patientTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Problem</th>
+                <th>Start Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Patient Detailed View -->
+        <div id="patientDetails" class="detail-box">
+          <h3><i class="fas fa-info-circle"></i> Patient Full Details</h3>
+          <p><strong>ID:</strong> <span id="detailId"></span></p>
+          <p><strong>Name:</strong> <span id="detailName"></span></p>
+          <p><strong>Age:</strong> <span id="detailAge"></span></p>
+          <p><strong>Problem:</strong> <span id="detailProblem"></span></p>
+          <p><strong>Start Date:</strong> <span id="detailDate"></span></p>
+          <p><strong>Status:</strong> <span id="detailStatus"></span></p>
+          <p><strong>Contact:</strong> <span id="detailContact"></span></p>
+          <button onclick="closeDetails()" class="submit-btn">
+            <i class="fas fa-times"></i> Close
+          </button>
+        </div>
+      </section>
+
+      <!-- AI Section -->
+      <section id="aiSection" class="container">
+        <h2><i class="fas fa-robot"></i> AI Section</h2>
+        <p>🔹 Future AI integration will be added here.</p>
+      </section>
+
+      <!-- Feedback Section -->
+      <section id="feedbackSection" class="container">
+        <h2><i class="fas fa-comment-alt"></i> Feedback</h2>
+        <ul id="feedbackList"></ul>
+        <p id="noFeedbackMsg">No feedback available.</p>
+      </section>
+
+      <!-- Profile Section -->
+      <section id="profileSection" class="container">
+        <h2><i class="fas fa-cog"></i> Update Profile</h2>
+        <form id="profileForm">
+          <div class="form-group">
+            <label for="updateName">Admin Name:</label>
+            <input type="text" id="updateName" placeholder="Enter new name">
+          </div>
+          <div class="form-group">
+            <label for="updateImage">Profile Image:</label>
+            <input type="file" id="updateImage" accept="image/*">
+          </div>
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-save"></i> Update Profile
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="admindashboard.js"></script>
+</body>
+</html>
